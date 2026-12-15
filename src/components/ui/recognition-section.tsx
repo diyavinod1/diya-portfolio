@@ -4,6 +4,7 @@ import * as React from "react";
 import { ArrowUpRight, Award, ChevronLeft, ChevronRight, ExternalLink, FileText, Trophy, X } from "lucide-react";
 import { CoverFlow, type CoverFlowItem } from "@/components/ui/cover-flow";
 import { AetherHero } from "@/components/ui/aether-hero";
+import { NearViewport } from "@/components/ui/near-viewport";
 
 /* ------------------------------------------------------------------ */
 /*  01 — Competitive Programming                                       */
@@ -412,14 +413,16 @@ export function RecognitionSection() {
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         <div className="sticky top-0 h-svh w-full overflow-hidden">
-          <AetherHero
-            title=""
-            subtitle=""
-            ctaLabel=""
-            height="100%"
-            dprMax={1.5}
-            overlayGradient="linear-gradient(180deg, rgba(10,10,10,0.68) 0%, rgba(10,10,10,0.42) 18%, rgba(10,10,10,0.42) 82%, rgba(10,10,10,0.68) 100%)"
-          />
+          <NearViewport className="h-full w-full">
+            <AetherHero
+              title=""
+              subtitle=""
+              ctaLabel=""
+              height="100%"
+              dprMax={1.25}
+              overlayGradient="linear-gradient(180deg, rgba(10,10,10,0.68) 0%, rgba(10,10,10,0.42) 18%, rgba(10,10,10,0.42) 82%, rgba(10,10,10,0.68) 100%)"
+            />
+          </NearViewport>
         </div>
       </div>
 

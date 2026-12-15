@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 export type ArcItemLink = {
   label: string;
@@ -139,18 +139,62 @@ export function ArcGallery({
   const canvas = useRef<HTMLCanvasElement>(null);
   const settings = useRef({ curve, split, parallax });
   const [activeIndex, setActiveIndex] = useState(0);
+  const [useCardFallback, setUseCardFallback] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth < 768 : false,
+  );
 
   useEffect(() => {
     settings.current = { curve, split, parallax };
   });
 
   useEffect(() => {
-    const pane = panel.current!;
-    const el = canvas.current!;
+    const onResize = () => {
+      if (window.innerWidth < 768) {
+        setUseCardFallback(true);
+      }
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  useEffect(() => {
+    if (!useCardFallback) return;
+    const n = items.length;
+    if (n <= 1) {
+      setActiveIndex(0);
+      return;
+    }
+    const updateFromScroll = () => {
+      const sec = sectionRef.current;
+      if (!sec) return;
+      const rect = sec.getBoundingClientRect();
+      const maxScroll = Math.max(1, sec.offsetHeight - window.innerHeight);
+      const p = clamp(-rect.top / maxScroll, 0, 1);
+      const idx = Math.min(n - 1, Math.max(0, Math.round(p * (n - 1))));
+      setActiveIndex(idx);
+    };
+    updateFromScroll();
+    window.addEventListener("scroll", updateFromScroll, { passive: true });
+    return () => window.removeEventListener("scroll", updateFromScroll);
+  }, [useCardFallback, items.length]);
+
+  useEffect(() => {
+    if (useCardFallback) return;
+    const pane = panel.current;
+    const el = canvas.current;
+    if (!pane || !el) return;
     const dot = pane.querySelector<HTMLDivElement>("[data-cursor]");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const gl = el.getContext("webgl2", { premultipliedAlpha: true, antialias: true });
-    if (!gl) return;
+    if (!gl) {
+      setUseCardFallback(true);
+      return;
+    }
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      setUseCardFallback(true);
+    };
+    el.addEventListener("webglcontextlost", onContextLost);
     const n = items.length;
     if (n === 0) return;
 
@@ -572,6 +616,7 @@ export function ArcGallery({
       pane.removeEventListener("pointercancel", onUp);
       el.removeEventListener("click", onClick);
       textures.forEach((t) => gl.deleteTexture(t));
+      el.removeEventListener("webglcontextlost", onContextLost);
       photos.forEach((t) => gl.deleteTexture(t));
       gl.deleteBuffer(vbo);
       gl.deleteBuffer(ibo);
@@ -580,7 +625,7 @@ export function ArcGallery({
       gl.deleteShader(vs);
       gl.deleteShader(fs);
     };
-  }, [items, accent, ink, titleWeight, captionWeight, ratio]);
+  }, [items, accent, ink, titleWeight, captionWeight, ratio, useCardFallback]);
 
   const activeItem = items[activeIndex] ?? items[0];
   const trackHeight = `${Math.max(0, items.length - 1) * 85 + 100}svh`;
@@ -589,7 +634,83 @@ export function ArcGallery({
     <section ref={sectionRef} className={`relative ${className}`} style={{ height: trackHeight }}>
       <div ref={panel} className="sticky top-0 h-svh touch-pan-y overflow-hidden select-none">
         {children}
-        <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden="true" />
+        {useCardFallback && activeItem ? (
+          <div className="relative z-10 mx-auto flex h-full w-full max-w-[540px] flex-col justify-center px-5 pb-24 pt-6">
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0d1017]/90 p-4 shadow-2xl backdrop-blur-md">
+              <div className="mb-2.5 flex items-center justify-between gap-2">
+                <h4
+                  className="text-base font-bold tracking-tight sm:text-lg"
+                  style={{ color: activeItem.accent ?? accent, fontWeight: titleWeight }}
+                >
+                  {activeItem.title}
+                </h4>
+                {items.length > 1 && (
+                  <span
+                    className="shrink-0 text-xs font-medium text-white/60"
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  >
+                    {String(activeIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+                  </span>
+                )}
+              </div>
+
+              <div className="overflow-hidden rounded-xl border border-white/10 bg-black/40">
+                <img
+                  src={activeItem.image}
+                  alt={activeItem.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[3/2] w-full object-cover"
+                />
+              </div>
+
+              {activeItem.caption ? (
+                <p
+                  className="mt-3 line-clamp-3 text-xs leading-relaxed sm:text-sm"
+                  style={{ color: ink, fontWeight: captionWeight }}
+                >
+                  {activeItem.caption}
+                </p>
+              ) : null}
+
+              {items.length > 1 && (
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex((i) => (i - 1 + items.length) % items.length)}
+                    aria-label="Previous project"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/85"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                  </button>
+                  <div className="flex items-center gap-1.5">
+                    {items.map((it, idx) => (
+                      <button
+                        key={it.title}
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        aria-label={`Show ${it.title}`}
+                        className={`h-1.5 rounded-full transition-all ${
+                          idx === activeIndex ? "w-5 bg-white" : "w-1.5 bg-white/30"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex((i) => (i + 1) % items.length)}
+                    aria-label="Next project"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/85"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden="true" />
+        )}
         {cursor && (
           <div
             data-cursor

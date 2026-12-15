@@ -39,6 +39,7 @@ import { type InternshipItem } from "@/components/ui/internship-book"
 import { FolderAutoSlider } from "@/components/ui/image-auto-slider"
 import { SocialCard } from "@/components/ui/social-card"
 import LiquidGlassMusicPlayer from "@/components/ui/liquid-glass-music-player"
+import { NearViewport } from "@/components/ui/near-viewport"
 
 const Timeline = lazy(() => import("@/components/ui/timeline"))
 const PolaroidLineCarousel = lazy(() => import("@/components/ui/polaroid-line-carousel"))
@@ -795,7 +796,9 @@ export default function App() {
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
               <div className="sticky top-0 h-svh w-full overflow-hidden">
-                <ReactiveGlowGrid className="h-full w-full" maxDpr={1.5} />
+                <NearViewport className="h-full w-full">
+                  <ReactiveGlowGrid className="h-full w-full" maxDpr={1.25} />
+                </NearViewport>
               </div>
             </div>
 
@@ -921,16 +924,18 @@ export default function App() {
           <div className="relative w-full bg-[#03030b]">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
               <div className="sticky top-0 h-svh w-full overflow-hidden">
-                <PrismCometPreloader
-                  loop
-                  word=""
-                  caption=""
-                  showHint={false}
-                  hud={false}
-                  grid={false}
-                  height="100svh"
-                  className="pointer-events-none"
-                />
+                <NearViewport className="h-full w-full">
+                  <PrismCometPreloader
+                    loop
+                    word=""
+                    caption=""
+                    showHint={false}
+                    hud={false}
+                    grid={false}
+                    height="100svh"
+                    className="pointer-events-none"
+                  />
+                </NearViewport>
                 <div
                   className="pointer-events-none absolute inset-0"
                   style={{
@@ -1022,13 +1027,15 @@ export default function App() {
             className="relative w-full overflow-hidden bg-[#041421] px-[clamp(20px,5vw,64px)] py-[clamp(80px,12vh,144px)] text-[#f7f3ee]"
           >
             <div aria-hidden="true" className="absolute inset-0 z-0">
-              <LazyFloatPool
-                height="100%"
-                resolution={256}
-                interactive
-                touch="scroll"
-                className="h-full w-full"
-              />
+              <NearViewport className="h-full w-full">
+                <LazyFloatPool
+                  height="100%"
+                  resolution={256}
+                  interactive
+                  touch="scroll"
+                  className="h-full w-full"
+                />
+              </NearViewport>
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
@@ -1184,28 +1191,30 @@ export default function App() {
                 <span className="text-[#16121f]/45">Something Fun.</span>
               </h2>
             </div>
-            <StickerFlood
-              look="stickers"
-              stickers={[
-                "butterfly",
-                "teddy",
-                "strawberry",
-                "cloud",
-                "moon",
-                "disco",
-                "bow",
-                "evileye",
-                "cupcake",
-                "smiley",
-                "cherry",
-                "sparkle",
-                "ghost",
-                "star",
-              ]}
-              fill={0.3}
-              size={0.085}
-              className="relative"
-            />
+            <NearViewport className="h-full w-full">
+              <StickerFlood
+                look="stickers"
+                stickers={[
+                  "butterfly",
+                  "teddy",
+                  "strawberry",
+                  "cloud",
+                  "moon",
+                  "disco",
+                  "bow",
+                  "evileye",
+                  "cupcake",
+                  "smiley",
+                  "cherry",
+                  "sparkle",
+                  "ghost",
+                  "star",
+                ]}
+                fill={0.3}
+                size={0.085}
+                className="relative"
+              />
+            </NearViewport>
           </section>
         </main>
         </Suspense>
