@@ -632,8 +632,7 @@ export default function App() {
   return (
     <div style={{ width: "100%", minHeight: "100vh", background: "#0f110d" }}>
       {showPortfolio && (
-        <Suspense fallback={null}>
-        <main style={{ width: "100%" }}>
+        <main style={{ width: "100%", overflowAnchor: "none" }}>
           <HelixRibbonHero
             greeting="Hey, I'm"
             name="Diya Vinod"
@@ -797,7 +796,9 @@ export default function App() {
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
               <div className="sticky top-0 h-svh w-full overflow-hidden">
                 <NearViewport className="h-full w-full">
-                  <ReactiveGlowGrid className="h-full w-full" maxDpr={1.25} />
+                  <Suspense fallback={null}>
+                    <ReactiveGlowGrid className="h-full w-full" maxDpr={1.25} />
+                  </Suspense>
                 </NearViewport>
               </div>
             </div>
@@ -899,17 +900,19 @@ export default function App() {
               </p>
             </div>
 
-            <Timeline
-              title="The Journey"
-              periodLabel="2022 — 2026"
-              backgroundColor="#0a0a0a"
-              textColor="#ffffff"
-              mutedTextColor="#a1a1aa"
-              activeColor="#ff5f00"
-              imageUrl="/assets/diya-journey.png"
-              imageAlt="Portrait of Diya Vinod"
-              duration={1.4}
-            />
+            <Suspense fallback={<div style={{ height: "100vh" }} />}>
+              <Timeline
+                title="The Journey"
+                periodLabel="2022 — 2026"
+                backgroundColor="#0a0a0a"
+                textColor="#ffffff"
+                mutedTextColor="#a1a1aa"
+                activeColor="#ff5f00"
+                imageUrl="/assets/diya-journey.png"
+                imageAlt="Portrait of Diya Vinod"
+                duration={1.4}
+              />
+            </Suspense>
 
             <div className="mx-auto max-w-[900px] px-[clamp(20px,5vw,64px)] py-[clamp(64px,10vh,120px)] text-center">
               <p
@@ -925,16 +928,18 @@ export default function App() {
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
               <div className="sticky top-0 h-svh w-full overflow-hidden">
                 <NearViewport className="h-full w-full">
-                  <PrismCometPreloader
-                    loop
-                    word=""
-                    caption=""
-                    showHint={false}
-                    hud={false}
-                    grid={false}
-                    height="100svh"
-                    className="pointer-events-none"
-                  />
+                  <Suspense fallback={null}>
+                    <PrismCometPreloader
+                      loop
+                      word=""
+                      caption=""
+                      showHint={false}
+                      hud={false}
+                      grid={false}
+                      height="100svh"
+                      className="pointer-events-none"
+                    />
+                  </Suspense>
                 </NearViewport>
                 <div
                   className="pointer-events-none absolute inset-0"
@@ -987,16 +992,18 @@ export default function App() {
                   </div>
 
                   <div className="flex min-h-0 flex-1 items-center justify-center overflow-visible">
-                    <PolaroidLineCarousel
-                      internshipItems={INTERNSHIPS}
-                      scrollContainerRef={internshipsRef}
-                      onChange={setActiveInternshipIdx}
-                      height="100%"
-                      cardWidth={450}
-                      sag={18}
-                      swing={1}
-                      autoplay={0}
-                    />
+                    <Suspense fallback={null}>
+                      <PolaroidLineCarousel
+                        internshipItems={INTERNSHIPS}
+                        scrollContainerRef={internshipsRef}
+                        onChange={setActiveInternshipIdx}
+                        height="100%"
+                        cardWidth={450}
+                        sag={18}
+                        swing={1}
+                        autoplay={0}
+                      />
+                    </Suspense>
                   </div>
                 </div>
               </div>
@@ -1028,13 +1035,15 @@ export default function App() {
           >
             <div aria-hidden="true" className="absolute inset-0 z-0">
               <NearViewport className="h-full w-full">
-                <LazyFloatPool
-                  height="100%"
-                  resolution={256}
-                  interactive
-                  touch="scroll"
-                  className="h-full w-full"
-                />
+                <Suspense fallback={null}>
+                  <LazyFloatPool
+                    height="100%"
+                    resolution={256}
+                    interactive
+                    touch="scroll"
+                    className="h-full w-full"
+                  />
+                </Suspense>
               </NearViewport>
               <div
                 className="pointer-events-none absolute inset-0"
@@ -1063,7 +1072,9 @@ export default function App() {
               </div>
 
               <div className="pointer-events-auto mt-14 flex w-full justify-center">
-                <HolographicResearchCard effect="aurora" intensity={0.5} />
+                <Suspense fallback={null}>
+                  <HolographicResearchCard effect="aurora" intensity={0.5} />
+                </Suspense>
               </div>
 
               <p
@@ -1076,8 +1087,12 @@ export default function App() {
             </div>
           </section>
 
-          <RecognitionSection />
-          <PinkRiderSection />
+          <Suspense fallback={null}>
+            <RecognitionSection />
+          </Suspense>
+          <Suspense fallback={null}>
+            <PinkRiderSection />
+          </Suspense>
 
           <section
             aria-labelledby="connect-heading"
@@ -1192,32 +1207,33 @@ export default function App() {
               </h2>
             </div>
             <NearViewport className="h-full w-full">
-              <StickerFlood
-                look="stickers"
-                stickers={[
-                  "butterfly",
-                  "teddy",
-                  "strawberry",
-                  "cloud",
-                  "moon",
-                  "disco",
-                  "bow",
-                  "evileye",
-                  "cupcake",
-                  "smiley",
-                  "cherry",
-                  "sparkle",
-                  "ghost",
-                  "star",
-                ]}
-                fill={0.3}
-                size={0.085}
-                className="relative"
-              />
+              <Suspense fallback={null}>
+                <StickerFlood
+                  look="stickers"
+                  stickers={[
+                    "butterfly",
+                    "teddy",
+                    "strawberry",
+                    "cloud",
+                    "moon",
+                    "disco",
+                    "bow",
+                    "evileye",
+                    "cupcake",
+                    "smiley",
+                    "cherry",
+                    "sparkle",
+                    "ghost",
+                    "star",
+                  ]}
+                  fill={0.3}
+                  size={0.085}
+                  className="relative"
+                />
+              </Suspense>
             </NearViewport>
           </section>
         </main>
-        </Suspense>
       )}
       {!introDone && (
         <PointCloudIntro

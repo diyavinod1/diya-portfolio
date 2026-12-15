@@ -12,6 +12,7 @@ import { SplitText } from "gsap/SplitText";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, SplitText);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
 function useGSAP(
@@ -352,7 +353,13 @@ export default function Timeline({
         createItemTimeline(item, startPos, endPos);
       });
 
-      const handleResize = () => ScrollTrigger.refresh();
+      let lastWidth = window.innerWidth;
+      const handleResize = () => {
+        if (window.innerWidth !== lastWidth) {
+          lastWidth = window.innerWidth;
+          ScrollTrigger.refresh();
+        }
+      };
       window.addEventListener("resize", handleResize);
 
       return () => {
