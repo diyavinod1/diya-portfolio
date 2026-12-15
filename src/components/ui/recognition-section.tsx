@@ -461,7 +461,7 @@ export function RecognitionSection() {
               BUILT THROUGH CONSISTENCY. PROVEN THROUGH PROBLEM-SOLVING.
             </h3>
 
-            <div className="mt-5 h-[clamp(280px,42vh,410px)] w-full overflow-hidden rounded-3xl">
+            <div className="mt-4 h-[210px] w-full overflow-hidden rounded-2xl sm:mt-5 sm:h-[clamp(280px,42vh,410px)] sm:rounded-3xl">
               <CoverFlow
                 items={platformFlowItems}
                 index={platformIdx}
@@ -480,7 +480,78 @@ export function RecognitionSection() {
               />
             </div>
 
-            <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {/* Mobile compact selector + active platform card */}
+            <div className="mt-3 md:hidden">
+              <div className="mb-2.5 flex items-center gap-2 overflow-x-auto pb-1">
+                {PLATFORMS.map((p, idx) => (
+                  <button
+                    key={p.name}
+                    type="button"
+                    onClick={() => setPlatformIdx(idx)}
+                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition ${
+                      idx === platformIdx
+                        ? "bg-white text-[#0a0a0a]"
+                        : "border border-white/15 bg-white/5 text-[#a3a3a3]"
+                    }`}
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  >
+                    {p.name}
+                  </button>
+                ))}
+              </div>
+              {(() => {
+                const p = PLATFORMS[platformIdx] ?? PLATFORMS[0];
+                return (
+                  <div className="rounded-2xl border border-white/30 bg-white/[0.06] p-4 shadow-[0_18px_40px_-20px_rgba(255,255,255,0.2)]">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={p.logo}
+                          alt={p.name}
+                          className="h-8 w-8 rounded-lg bg-white/10 object-contain p-1.5"
+                        />
+                        <h4
+                          className="text-base font-bold text-white"
+                          style={{ fontFamily: "'Syne', sans-serif" }}
+                        >
+                          {p.name}
+                        </h4>
+                      </div>
+                      <a
+                        href={p.profileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-white"
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        <span>Profile</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                    <div className="mt-3 grid grid-cols-2 gap-3 border-t border-white/10 pt-3">
+                      {p.stats.map((s) => (
+                        <div key={s.label}>
+                          <p
+                            className="text-[11px] uppercase tracking-[0.12em] text-[#888]"
+                            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                          >
+                            {s.label}
+                          </p>
+                          <p
+                            className="mt-0.5 text-sm font-bold"
+                            style={{ color: p.accent, fontFamily: "'Space Grotesk', sans-serif" }}
+                          >
+                            {s.value}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
+
+            <div className="mt-4 hidden gap-4 md:grid md:grid-cols-3">
             {PLATFORMS.map((p, idx) => {
               const isSelected = idx === platformIdx;
               return (
@@ -573,7 +644,7 @@ export function RecognitionSection() {
               IDEAS UNDER PRESSURE. SOLUTIONS THAT SPEAK.
             </h3>
 
-            <div className="mt-5 h-[clamp(270px,40vh,400px)] w-full overflow-hidden rounded-3xl">
+            <div className="mt-4 h-[210px] w-full overflow-hidden rounded-2xl sm:mt-5 sm:h-[clamp(270px,40vh,400px)] sm:rounded-3xl">
               <CoverFlow
                 items={hackathonFlowItems}
                 index={hackathonIdx}
@@ -589,7 +660,7 @@ export function RecognitionSection() {
               />
             </div>
 
-            <div className="mt-4 rounded-2xl border border-white/12 bg-white/[0.03] p-5 backdrop-blur-sm">
+            <div className="mt-3 max-h-[42svh] overflow-y-auto rounded-2xl border border-white/12 bg-white/[0.03] p-3.5 backdrop-blur-sm sm:mt-4 sm:max-h-none sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-2.5">
                 <Trophy className="h-4 w-4 text-[#ff6b6b]" />
@@ -723,7 +794,7 @@ export function RecognitionSection() {
               computing, and emerging technologies.
             </p>
 
-            <div className="mt-4 h-[clamp(270px,40vh,400px)] w-full overflow-hidden rounded-3xl">
+            <div className="mt-3 h-[210px] w-full overflow-hidden rounded-2xl sm:mt-4 sm:h-[clamp(270px,40vh,400px)] sm:rounded-3xl">
               <CoverFlow
                 items={certFlowItems}
                 index={certIdx}
@@ -739,7 +810,7 @@ export function RecognitionSection() {
               />
             </div>
 
-            <div className="mt-4 rounded-2xl border border-white/12 bg-white/[0.03] p-4 sm:p-5">
+            <div className="mt-3 rounded-2xl border border-white/12 bg-white/[0.03] p-3.5 sm:mt-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p
@@ -788,13 +859,13 @@ export function RecognitionSection() {
               </div>
             </div>
 
-            <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/10 pt-4">
+            <div className="mt-3 flex flex-nowrap gap-1.5 overflow-x-auto border-t border-white/10 pt-3 pb-1 md:flex-wrap md:overflow-visible md:pt-4 md:pb-0">
               {CERTIFICATIONS.map((c, idx) => (
                 <button
                   key={c.title}
                   type="button"
                   onClick={() => setCertIdx(idx)}
-                  className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+                  className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
                     idx === certIdx
                       ? "bg-white text-[#0a0a0a]"
                       : "border border-white/10 bg-white/[0.03] text-[#a3a3a3] hover:border-white/25 hover:text-white"
@@ -824,7 +895,7 @@ export function RecognitionSection() {
             CONSISTENCY BEHIND THE CURIOSITY.
           </h3>
 
-          <div className="mt-8 h-[clamp(340px,48vh,460px)] w-full overflow-hidden rounded-3xl">
+          <div className="mt-6 h-[240px] w-full overflow-hidden rounded-2xl sm:mt-8 sm:h-[clamp(340px,48vh,460px)] sm:rounded-3xl">
             <CoverFlow
               items={ACADEMIC_ITEMS}
               index={0}

@@ -1415,7 +1415,7 @@ export function CoverFlow({
         position: "relative",
         width: "100%",
         height: "100%",
-        minHeight: 360,
+        minHeight: 200,
         aspectRatio: "16 / 9",
         background: pageColor,
         overflow: "hidden",
