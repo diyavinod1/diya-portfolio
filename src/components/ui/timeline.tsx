@@ -380,6 +380,8 @@ export default function Timeline({
             <img
               src={imageUrl}
               alt={imageAlt}
+              loading="lazy"
+              decoding="async"
               draggable={false}
               className="h-full w-full object-cover"
             />

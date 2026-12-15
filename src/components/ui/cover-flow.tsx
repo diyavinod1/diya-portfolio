@@ -1511,6 +1511,8 @@ export function CoverFlow({
                           <img
                             src={it.src}
                             alt=""
+                            loading="lazy"
+                            decoding="async"
                             draggable={false}
                             style={{
                               width: "100%",
@@ -1531,6 +1533,8 @@ export function CoverFlow({
                         <img
                           src={it.src}
                           alt={it.alt ?? it.title}
+                          loading="lazy"
+                          decoding="async"
                           draggable={false}
                           style={{
                             width: "100%",

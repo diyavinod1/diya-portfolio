@@ -52,17 +52,17 @@ const PrismCometPreloader = lazy(() => import("@/components/ui/prism-comet-prelo
 
 const PROJECTS: HelixProject[] = [
   { src: "/assets/LIST1/agrobuddy.jpeg", title: "AgroBuddy" },
-  { src: "/assets/LIST1/intervue.png", title: "Intervue" },
-  { src: "/assets/LIST1/jobfit-ai.png", title: "JobFit AI" },
-  { src: "/assets/LIST1/lookin.png", title: "Lookin" },
-  { src: "/assets/LIST1/neon-drift.png", title: "Neon Drift" },
-  { src: "/assets/LIST1/nitro-run.png?v=2", title: "Nitro Run" },
-  { src: "/assets/LIST1/nutritrack.png", title: "NutriTrack" },
-  { src: "/assets/LIST1/plottwist-ai.png", title: "PlotTwist AI" },
-  { src: "/assets/LIST1/proveit.png", title: "Prove It" },
-  { src: "/assets/LIST1/relaunchai.png", title: "RelaunchAI" },
-  { src: "/assets/LIST1/sevapass.png", title: "Seva Pass" },
-  { src: "/assets/LIST1/vaidyaai.png", title: "VaidyaAI" },
+  { src: "/assets/LIST1/intervue.jpg", title: "Intervue" },
+  { src: "/assets/LIST1/jobfit-ai.jpg", title: "JobFit AI" },
+  { src: "/assets/LIST1/lookin.jpg", title: "Lookin" },
+  { src: "/assets/LIST1/neon-drift.jpg", title: "Neon Drift" },
+  { src: "/assets/LIST1/nitro-run.jpg", title: "Nitro Run" },
+  { src: "/assets/LIST1/nutritrack.jpg", title: "NutriTrack" },
+  { src: "/assets/LIST1/plottwist-ai.jpg", title: "PlotTwist AI" },
+  { src: "/assets/LIST1/proveit.jpg", title: "Prove It" },
+  { src: "/assets/LIST1/relaunchai.jpg", title: "RelaunchAI" },
+  { src: "/assets/LIST1/sevapass.jpg", title: "Seva Pass" },
+  { src: "/assets/LIST1/vaidyaai.jpg", title: "VaidyaAI" },
 ]
 
 const ABOUT_PARAGRAPHS = [
@@ -287,7 +287,7 @@ const BUILT_CATEGORIES: {
           { label: "Live Demo", href: "https://vaidyaai-frontend.onrender.com/" },
           { label: "GitHub", href: "https://github.com/diyavinod1/VaidyaAI" },
         ],
-        image: "/assets/LIST1/vaidyaai.png",
+        image: "/assets/LIST1/vaidyaai.jpg",
         accent: "#2dd4bf",
       },
       {
@@ -301,7 +301,7 @@ const BUILT_CATEGORIES: {
           { label: "Live Demo", href: "https://intervue-frontend-tgi7.onrender.com/" },
           { label: "GitHub", href: "https://github.com/diyavinod1/INTERVUE" },
         ],
-        image: "/assets/LIST1/intervue.png",
+        image: "/assets/LIST1/intervue.jpg",
         accent: "#60a5fa",
       },
       {
@@ -315,7 +315,7 @@ const BUILT_CATEGORIES: {
           { label: "Live Demo", href: "https://seva-pass-ui.onrender.com/" },
           { label: "GitHub", href: "https://github.com/diyavinod1/SEVA-PASS" },
         ],
-        image: "/assets/LIST1/sevapass.png",
+        image: "/assets/LIST1/sevapass.jpg",
         accent: "#f59e0b",
       },
       {
@@ -328,7 +328,7 @@ const BUILT_CATEGORIES: {
         links: [
           { label: "GitHub", href: "https://github.com/diyavinod1/LookIn-Passwordless-Face-Auth" },
         ],
-        image: "/assets/LIST1/lookin.png",
+        image: "/assets/LIST1/lookin.jpg",
         accent: "#fb923c",
       },
       {
@@ -344,7 +344,7 @@ const BUILT_CATEGORIES: {
             href: "https://chromewebstore.google.com/detail/dkodefdamagkhfpdgacgiajbiomncjfl",
           },
         ],
-        image: "/assets/LIST1/jobfit-ai.png",
+        image: "/assets/LIST1/jobfit-ai.jpg",
         accent: "#818cf8",
       },
       {
@@ -371,7 +371,7 @@ const BUILT_CATEGORIES: {
           { label: "Live Demo", href: "https://relaunchai.streamlit.app/" },
           { label: "GitHub", href: "https://github.com/diyavinod1/RelaunchAI" },
         ],
-        image: "/assets/LIST1/relaunchai.png",
+        image: "/assets/LIST1/relaunchai.jpg",
         accent: "#a78bfa",
       },
       {
@@ -387,7 +387,7 @@ const BUILT_CATEGORIES: {
             href: "https://github.com/diyavinod1/Online-Meal-Planner-and-Nutrition-Tracker",
           },
         ],
-        image: "/assets/LIST1/nutritrack.png",
+        image: "/assets/LIST1/nutritrack.jpg",
         accent: "#34d399",
       },
     ],
@@ -408,7 +408,7 @@ const BUILT_CATEGORIES: {
         links: [
           { label: "Live Demo", href: "https://plottwist-ai.onrender.com/" },
         ],
-        image: "/assets/LIST1/plottwist-ai.png",
+        image: "/assets/LIST1/plottwist-ai.jpg",
         accent: "#fb7185",
       },
       {
@@ -421,7 +421,7 @@ const BUILT_CATEGORIES: {
         links: [
           { label: "Play Prove It", href: "https://prove-it-one.vercel.app/" },
         ],
-        image: "/assets/LIST1/proveit.png",
+        image: "/assets/LIST1/proveit.jpg",
         accent: "#f472b6",
       },
     ],
@@ -442,7 +442,7 @@ const BUILT_CATEGORIES: {
         links: [
           { label: "Play Game", href: "https://nitro-run.vercel.app/" },
         ],
-        image: "/assets/LIST1/nitro-run.png?v=2",
+        image: "/assets/LIST1/nitro-run.jpg",
         accent: "#facc15",
       },
       {
@@ -455,7 +455,7 @@ const BUILT_CATEGORIES: {
         links: [
           { label: "Play Game", href: "https://neondrift-indol.vercel.app/" },
         ],
-        image: "/assets/LIST1/neon-drift.png",
+        image: "/assets/LIST1/neon-drift.jpg",
         accent: "#e879f9",
       },
     ],
@@ -636,7 +636,7 @@ export default function App() {
           <HelixRibbonHero
             greeting="Hey, I'm"
             name="Diya Vinod"
-            portrait="/assets/diya.png"
+            portrait="/assets/diya.jpg"
             portraitAlt="Portrait of Diya Vinod"
             projects={PROJECTS}
             screens={3}

@@ -280,7 +280,7 @@ export function ArcGallery({
     const layout = () => {
       W = pane.clientWidth;
       H = pane.clientHeight;
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = Math.min(W < 768 ? 1.5 : 2, window.devicePixelRatio || 1);
       el.width = Math.round(W * dpr);
       el.height = Math.round(H * dpr);
       const phone = W < 640;
@@ -439,12 +439,22 @@ export function ArcGallery({
       img.addEventListener("load", fn);
       return fn;
     });
-    Promise.all([document.fonts.ready, ...pictures.map((img) => img.decode().catch(() => undefined))]).then(() => {
-      if (disposed) return;
+    const revealNow = () => {
+      if (disposed || born !== Infinity) return;
       paintAll();
       items.forEach((_, i) => upload(i));
       born = performance.now();
       wake();
+    };
+    const revealTimer = window.setTimeout(revealNow, 1200);
+    document.fonts.ready.then(() => {
+      if (disposed) return;
+      paintAll();
+      wake();
+    });
+    Promise.all([document.fonts.ready, ...pictures.map((img) => img.decode().catch(() => undefined))]).then(() => {
+      window.clearTimeout(revealTimer);
+      revealNow();
     });
     born = Infinity;
     let timer = 0;

@@ -408,6 +408,8 @@ export default function PolaroidLineCarousel({
                     <img
                       src={sl.image}
                       alt={sl.alt || sl.title || ""}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                       draggable={false}
                     />

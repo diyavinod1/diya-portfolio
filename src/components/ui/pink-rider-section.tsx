@@ -167,6 +167,10 @@ const SCOPED_CSS = `
   display: block;
 }
 .pr-figure img {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+.pr-figure:has(canvas.ready) img {
   opacity: 0;
 }
 .pr-figure canvas {
@@ -517,6 +521,8 @@ export function PinkRiderSection() {
             ref={frontRef}
             alt="Portrait foreground"
             src={FRONT_URL}
+            loading="lazy"
+            decoding="async"
           />
           <canvas ref={canvasRef} aria-hidden="true" />
         </div>
