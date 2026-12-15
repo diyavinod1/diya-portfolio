@@ -636,8 +636,6 @@ export default function App() {
           <HelixRibbonHero
             greeting="Hey, I'm"
             name="Diya Vinod"
-            portrait="/assets/diya.jpg"
-            portraitAlt="Portrait of Diya Vinod"
             projects={PROJECTS}
             screens={3}
           />

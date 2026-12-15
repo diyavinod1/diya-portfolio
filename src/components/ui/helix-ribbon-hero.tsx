@@ -170,7 +170,7 @@ export default function HelixRibbonHero({
   screens = 3,
   greeting = "Hey, I'm",
   name = "Diya Vinod",
-  portrait = "/assets/diya_word.jpeg",
+  portrait = "",
   portraitAlt = "Portrait of Diya Vinod",
   projects = DEFAULT_PROJECTS,
   background = "#f2140c",
@@ -218,7 +218,7 @@ export default function HelixRibbonHero({
     const l1 = l1Ref.current
     const l2 = l2Ref.current
     const port = portRef.current
-    if (!ready || !root || !stage || !view || !group || !screw || !l1 || !l2 || !port) return
+    if (!ready || !root || !stage || !view || !group || !screw || !l1 || !l2) return
     const slices = Array.from(screw.children) as HTMLDivElement[]
     const n = ribbon.length
     const S = HELIX.slices
@@ -273,8 +273,8 @@ export default function HelixRibbonHero({
       const base = 0.925
       const lead1 = l1.querySelector("[data-lead]") as HTMLElement | null
       const o2 = lead1 ? lead1.offsetWidth / 100 : 0.5
-      const pw = cap * 0.8
-      const gap = 0.06
+      const pw = port ? cap * 0.8 : 0
+      const gap = port ? 0.06 : 0
       const lg = cap * 0.1
       const bw = Math.max(w1 / 100 + gap + pw, o2 + w2 / 100)
       const bh = cap * 2 + lg
@@ -291,10 +291,12 @@ export default function HelixRibbonHero({
       place(l2, left + o2 * f, topY + capH + lg * f)
       L.l1x = left
       L.l2x = left + o2 * f
-      port.style.width = px((pw * f) / s)
-      port.style.height = px(capH / s)
-      port.dataset.x = String((left + (w1 / 100 + gap) * f) / s)
-      port.dataset.y = String(topY / s)
+      if (port) {
+        port.style.width = px((pw * f) / s)
+        port.style.height = px(capH / s)
+        port.dataset.x = String((left + (w1 / 100 + gap) * f) / s)
+        port.dataset.y = String(topY / s)
+      }
       draw(true)
     }
 
@@ -319,7 +321,7 @@ export default function HelixRibbonHero({
         el.style.opacity = calm ? String(out) : hd.gone ? "0" : "1"
       }
       setHead(l1, calm ? 0 : hd.l1 * shift)
-      setHead(port, calm ? 0 : hd.l1 * shift)
+      if (port) setHead(port, calm ? 0 : hd.l1 * shift)
       setHead(l2, calm ? 0 : hd.l2 * shift)
 
       const hx = helix(p)
@@ -447,9 +449,11 @@ export default function HelixRibbonHero({
               </span>
               {letters(restWords.trimStart(), 0.08 + (firstWord.length + 1) * 0.045)}
             </h1>
-            <div ref={portRef} className="hrh-port">
-              <img src={portrait} alt={portraitAlt} width={480} height={600} style={{ maxWidth: "none" }} draggable={false} />
-            </div>
+            {portrait ? (
+              <div ref={portRef} className="hrh-port">
+                <img src={portrait} alt={portraitAlt} width={480} height={600} style={{ maxWidth: "none" }} draggable={false} />
+              </div>
+            ) : null}
             <div ref={l2Ref} className="hrh-line" aria-hidden="true">
               {letters(name, 0.3)}
             </div>
