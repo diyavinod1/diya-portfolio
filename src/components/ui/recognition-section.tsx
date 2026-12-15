@@ -317,8 +317,8 @@ function getCertPreviewSrc(cert: CertItem): string {
 
 const ACADEMIC_ITEMS: CoverFlowItem[] = [
   {
-    title: "CGPA: 8.94 / 10",
-    subtitle: "Academic Standing",
+    title: "Department 2nd Rank · CGPA: 9.13 / 10",
+    subtitle: "1st Year Academic Excellence Prize",
     src: "/assets/academics/department-rank-2.jpeg",
     fit: "contain",
   },
@@ -334,6 +334,7 @@ export function RecognitionSection() {
   const [certIdx, setCertIdx] = React.useState(0);
   const [activeCertModal, setActiveCertModal] = React.useState<CertItem | null>(null);
   const [activeHackathonModal, setActiveHackathonModal] = React.useState<HackathonItem | null>(null);
+  const [activeAcademicModal, setActiveAcademicModal] = React.useState(false);
 
   const platformsTrackRef = React.useRef<HTMLDivElement | null>(null);
   const hackathonsTrackRef = React.useRef<HTMLDivElement | null>(null);
@@ -416,6 +417,7 @@ export function RecognitionSection() {
             subtitle=""
             ctaLabel=""
             height="100%"
+            dprMax={1.5}
             overlayGradient="linear-gradient(180deg, rgba(10,10,10,0.68) 0%, rgba(10,10,10,0.42) 18%, rgba(10,10,10,0.42) 82%, rgba(10,10,10,0.68) 100%)"
           />
         </div>
@@ -823,6 +825,8 @@ export function RecognitionSection() {
             <CoverFlow
               items={ACADEMIC_ITEMS}
               index={0}
+              onSelect={() => setActiveAcademicModal(true)}
+              showCaptions={false}
               wheel={false}
               loop={false}
               showReflection
@@ -840,13 +844,13 @@ export function RecognitionSection() {
                   className="text-xs uppercase tracking-[0.14em] text-[#888]"
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
-                  Academic Standing
+                  1st Year Academic Standing
                 </p>
                 <p
                   className="mt-1 text-xl font-extrabold text-white sm:text-2xl"
                   style={{ fontFamily: "'Syne', sans-serif" }}
                 >
-                  CGPA: 8.94 / 10
+                  Department 2nd Rank · CGPA: 9.13
                 </p>
               </div>
               <Award className="h-7 w-7 text-[#ff6b6b]" />
@@ -967,6 +971,53 @@ export function RecognitionSection() {
                   className="h-[75vh] w-full rounded-lg border border-white/10 bg-white"
                 />
               )}
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Academic Achievement Lightbox Modal */}
+      {activeAcademicModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Department 2nd Rank · CGPA: 9.13 / 10"
+          onClick={() => setActiveAcademicModal(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#101218] shadow-2xl"
+          >
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5">
+              <div>
+                <p
+                  className="text-xs font-semibold uppercase tracking-[0.12em] text-[#ff6b6b]"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  1st Year Academic Excellence Prize
+                </p>
+                <h4
+                  className="text-sm font-bold text-white sm:text-base"
+                  style={{ fontFamily: "'Syne', sans-serif" }}
+                >
+                  Department 2nd Rank · CGPA: 9.13 / 10
+                </h4>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveAcademicModal(false)}
+                aria-label="Close academic achievement photo"
+                className="grid h-8 w-8 place-items-center rounded-full border border-white/15 bg-white/10 text-white transition hover:bg-white/20"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="bg-[#08090c] p-3 sm:p-5">
+              <img
+                src="/assets/academics/department-rank-2.jpeg"
+                alt="Department 2nd Rank · CGPA: 9.13 / 10"
+                className="mx-auto max-h-[75vh] w-auto rounded-lg object-contain"
+              />
             </div>
           </div>
         </div>

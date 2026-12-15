@@ -10,4 +10,17 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "react-vendor": ["react", "react-dom"],
+          three: ["three"],
+          gsap: ["gsap"],
+          motion: ["motion", "framer-motion"],
+          icons: ["lucide-react"],
+        },
+      },
+    },
+  },
 })

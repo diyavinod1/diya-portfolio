@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
 import {
   Bot,
   BookOpen,
@@ -35,18 +35,20 @@ import { WarpCarousel, WARP_CAROUSEL_CARDS, type WarpCard } from "@/components/u
 import { type FolderIcon } from "@/components/ui/icon-folder"
 import { ArcGallery, type ArcItem } from "@/components/ui/arc-gallery"
 import { type Project as DeckProject } from "@/components/ui/scroll-stacking-cards"
-import Timeline from "@/components/ui/timeline"
 import { type InternshipItem } from "@/components/ui/internship-book"
-import { FolderAutoSlider, InternshipAutoSlider } from "@/components/ui/image-auto-slider"
-import HolographicResearchCard from "@/components/ui/holographic-business-card"
-import RecognitionSection from "@/components/ui/recognition-section"
-import PinkRiderSection from "@/components/ui/pink-rider-section"
+import { FolderAutoSlider } from "@/components/ui/image-auto-slider"
 import { SocialCard } from "@/components/ui/social-card"
-import { StickerFlood } from "@/components/ui/sticker-flood"
-import { ReactiveGlowGrid } from "@/components/ui/reactive-glow-grid"
-import LazyFloatPool from "@/components/ui/lazy-float-pool"
-import PrismCometPreloader from "@/components/ui/prism-comet-preloader"
 import LiquidGlassMusicPlayer from "@/components/ui/liquid-glass-music-player"
+
+const Timeline = lazy(() => import("@/components/ui/timeline"))
+const PolaroidLineCarousel = lazy(() => import("@/components/ui/polaroid-line-carousel"))
+const HolographicResearchCard = lazy(() => import("@/components/ui/holographic-business-card"))
+const RecognitionSection = lazy(() => import("@/components/ui/recognition-section"))
+const PinkRiderSection = lazy(() => import("@/components/ui/pink-rider-section"))
+const StickerFlood = lazy(() => import("@/components/ui/sticker-flood"))
+const ReactiveGlowGrid = lazy(() => import("@/components/ui/reactive-glow-grid"))
+const LazyFloatPool = lazy(() => import("@/components/ui/lazy-float-pool"))
+const PrismCometPreloader = lazy(() => import("@/components/ui/prism-comet-preloader"))
 
 const PROJECTS: HelixProject[] = [
   { src: "/assets/LIST1/agrobuddy.jpeg", title: "AgroBuddy" },
@@ -552,53 +554,54 @@ export default function App() {
   const [approachIndex, setApproachIndex] = useState(0)
   const approachRef = useRef<HTMLElement | null>(null)
 
-  const [internshipProgress, setInternshipProgress] = useState(0)
   const [activeInternshipIdx, setActiveInternshipIdx] = useState(0)
   const internshipsRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     if (!showPortfolio) return
-    const onScroll = () => {
+    let rafId = 0
+    const updateScroll = () => {
+      rafId = 0
+      const vh = window.innerHeight
       const approachEl = approachRef.current
       if (approachEl) {
         const rect = approachEl.getBoundingClientRect()
-        const scrollable = approachEl.offsetHeight - window.innerHeight
-        if (scrollable > 0) {
-          const raw = Math.max(0, Math.min(1, -rect.top / scrollable))
-          const p = Math.min(1, raw / 0.72)
-          setApproachIndex(Math.round(p * (APPROACH_CARDS.length - 1)))
+        if (rect.bottom >= 0 && rect.top <= vh) {
+          const scrollable = approachEl.offsetHeight - vh
+          if (scrollable > 0) {
+            const raw = Math.max(0, Math.min(1, -rect.top / scrollable))
+            let nextIdx = 0
+            if (raw >= 0.7) nextIdx = 3
+            else if (raw >= 0.45) nextIdx = 2
+            else if (raw >= 0.2) nextIdx = 1
+            setApproachIndex((prev) => (prev === nextIdx ? prev : nextIdx))
+          }
         }
       }
       const el = toolsRef.current
       if (el) {
         const rect = el.getBoundingClientRect()
-        const scrollable = el.offsetHeight - window.innerHeight
-        if (scrollable > 0) {
-          const raw = Math.max(0, Math.min(1, -rect.top / scrollable))
-          const p = Math.min(1, raw / 0.84)
-          const continuous = p * (SKILL_FOLDERS.length - 1)
-          setFolderProgress(continuous)
-          setActiveFolderIdx(Math.min(SKILL_FOLDERS.length - 1, Math.round(continuous)))
-        }
-      }
-
-      const iEl = internshipsRef.current
-      if (iEl) {
-        const iRect = iEl.getBoundingClientRect()
-        const iScrollable = iEl.offsetHeight - window.innerHeight
-        if (iScrollable > 0) {
-          const raw = Math.max(0, Math.min(1, -iRect.top / iScrollable))
-          const ip = Math.min(1, raw / 0.84)
-          const iCont = ip * (INTERNSHIPS.length - 1)
-          setInternshipProgress(iCont)
-          setActiveInternshipIdx(Math.min(INTERNSHIPS.length - 1, Math.round(iCont)))
+        if (rect.bottom >= 0 && rect.top <= vh) {
+          const scrollable = el.offsetHeight - vh
+          if (scrollable > 0) {
+            const raw = Math.max(0, Math.min(1, -rect.top / scrollable))
+            const p = Math.min(1, raw / 0.84)
+            const continuous = p * (SKILL_FOLDERS.length - 1)
+            setFolderProgress(continuous)
+            const nextFolder = Math.min(SKILL_FOLDERS.length - 1, Math.round(continuous))
+            setActiveFolderIdx((prev) => (prev === nextFolder ? prev : nextFolder))
+          }
         }
       }
     }
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateScroll)
+    }
     window.addEventListener("scroll", onScroll, { passive: true })
     window.addEventListener("resize", onScroll)
-    onScroll()
+    updateScroll()
     return () => {
+      if (rafId) cancelAnimationFrame(rafId)
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", onScroll)
     }
@@ -628,6 +631,7 @@ export default function App() {
   return (
     <div style={{ width: "100%", minHeight: "100vh", background: "#0f110d" }}>
       {showPortfolio && (
+        <Suspense fallback={null}>
         <main style={{ width: "100%" }}>
           <HelixRibbonHero
             greeting="Hey, I'm"
@@ -687,7 +691,7 @@ export default function App() {
             ref={approachRef}
             aria-labelledby="approach-heading"
             className="relative w-full bg-[#0a0a0a] text-[#f7f3ee]"
-            style={{ height: `${APPROACH_CARDS.length * 110}svh` }}
+            style={{ height: `${(APPROACH_CARDS.length + 1) * 105}svh` }}
           >
             <div className="sticky top-0 flex h-svh w-full flex-col justify-center px-[clamp(20px,5vw,64px)] py-[clamp(28px,4vh,56px)]">
               <div className="mx-auto w-full max-w-[1100px]">
@@ -793,7 +797,7 @@ export default function App() {
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
               <div className="sticky top-0 h-svh w-full overflow-hidden">
-                <ReactiveGlowGrid className="h-full w-full" />
+                <ReactiveGlowGrid className="h-full w-full" maxDpr={1.5} />
               </div>
             </div>
 
@@ -943,10 +947,10 @@ export default function App() {
               ref={internshipsRef}
               aria-labelledby="experience-heading"
               className="relative z-10 w-full text-[#f7f3ee]"
-              style={{ height: `${INTERNSHIPS.length * 100}vh` }}
+              style={{ height: `${(INTERNSHIPS.length + 1) * 100}vh` }}
             >
               <div className="sticky top-0 h-screen w-full overflow-hidden text-white">
-                <div className="relative z-10 flex h-full w-full flex-col justify-between gap-3 px-[clamp(20px,5vw,64px)] py-[clamp(18px,3vh,36px)]">
+                <div className="relative z-10 flex h-full w-full flex-col justify-between gap-2 px-[clamp(20px,5vw,64px)] py-[clamp(14px,2.2vh,28px)]">
                   <div className="mx-auto w-full max-w-[1120px]">
                     <div className="flex items-baseline justify-between gap-4">
                       <p
@@ -979,8 +983,17 @@ export default function App() {
                     </p>
                   </div>
 
-                  <div className="flex min-h-0 flex-1 items-center justify-center overflow-x-hidden overflow-y-visible">
-                    <InternshipAutoSlider items={INTERNSHIPS} progress={internshipProgress} />
+                  <div className="flex min-h-0 flex-1 items-center justify-center overflow-visible">
+                    <PolaroidLineCarousel
+                      internshipItems={INTERNSHIPS}
+                      scrollContainerRef={internshipsRef}
+                      onChange={setActiveInternshipIdx}
+                      height="100%"
+                      cardWidth={450}
+                      sag={18}
+                      swing={1}
+                      autoplay={0}
+                    />
                   </div>
                 </div>
               </div>
@@ -1013,7 +1026,7 @@ export default function App() {
             <div aria-hidden="true" className="absolute inset-0 z-0">
               <LazyFloatPool
                 height="100%"
-                resolution={512}
+                resolution={256}
                 interactive
                 touch="scroll"
                 className="h-full w-full"
@@ -1197,6 +1210,7 @@ export default function App() {
             />
           </section>
         </main>
+        </Suspense>
       )}
       {!introDone && (
         <PointCloudIntro

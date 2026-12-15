@@ -82,7 +82,7 @@ export const ProductHighlightCard = React.forwardRef<HTMLDivElement, ProductHigh
           perspective: 1000,
         }}
         className={cn(
-          "relative h-[clamp(360px,54vh,430px)] w-[330px] sm:w-[440px] md:w-[460px] rounded-2xl border border-white/12 bg-[#0d0f14] shadow-2xl transition-shadow duration-300",
+          "relative flex min-h-[320px] w-[330px] flex-col rounded-2xl border border-white/12 bg-[#0d0f14] shadow-2xl transition-shadow duration-300 sm:w-[440px] md:w-[460px]",
           className,
         )}
         {...props}
@@ -93,7 +93,7 @@ export const ProductHighlightCard = React.forwardRef<HTMLDivElement, ProductHigh
             transformStyle: "preserve-3d",
             boxShadow: `inset 0 1px 0 rgba(255,255,255,0.12), 0 24px 50px -24px ${accentColor}38`,
           }}
-          className="absolute inset-3 rounded-xl border border-white/10 bg-[#12151d]/95"
+          className="relative m-2.5 flex flex-1 flex-col rounded-xl border border-white/10 bg-[#12151d]/95"
         >
           {/* Diagonal / grid texture */}
           <div className="pointer-events-none absolute inset-0 rounded-xl bg-[linear-gradient(to_right,#ffffff0b_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0b_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_65%_65%_at_50%_50%,#000_65%,transparent_100%)]" />
@@ -107,7 +107,7 @@ export const ProductHighlightCard = React.forwardRef<HTMLDivElement, ProductHigh
             }}
           />
 
-          <div className="relative z-10 flex h-full flex-col justify-between p-4 sm:p-5">
+          <div className="relative z-10 flex flex-1 flex-col justify-between gap-2.5 p-3.5 sm:p-4">
             <div>
               {/* Category / Company */}
               <div className="flex items-center space-x-2" style={{ color: accentColor }}>
@@ -122,7 +122,7 @@ export const ProductHighlightCard = React.forwardRef<HTMLDivElement, ProductHigh
 
               {/* Role Title */}
               <h3
-                className="mt-2 text-xl font-extrabold uppercase tracking-tight text-white sm:text-2xl"
+                className="mt-1.5 text-lg font-extrabold uppercase tracking-tight text-white sm:text-xl"
                 style={{ fontFamily: "'Syne', sans-serif" }}
               >
                 {title}
@@ -130,7 +130,7 @@ export const ProductHighlightCard = React.forwardRef<HTMLDivElement, ProductHigh
 
               {meta && (
                 <p
-                  className="mt-1 text-[11px] text-[#9ca3af]"
+                  className="mt-0.5 text-[11px] text-[#9ca3af]"
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
                   {meta}
@@ -138,7 +138,7 @@ export const ProductHighlightCard = React.forwardRef<HTMLDivElement, ProductHigh
               )}
 
               <p
-                className="mt-2.5 max-w-[82%] text-xs leading-relaxed text-[#d4d4d4]"
+                className="mt-2 max-w-[88%] text-[11.5px] leading-snug text-[#d4d4d4]"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 {description}
@@ -146,7 +146,7 @@ export const ProductHighlightCard = React.forwardRef<HTMLDivElement, ProductHigh
 
               {bullets && bullets.length > 0 && (
                 <ul
-                  className="mt-3 max-w-[74%] space-y-1 text-[11.5px] text-[#cfcfcf]"
+                  className="mt-2 max-w-[74%] space-y-0.5 text-[11px] leading-snug text-[#cfcfcf]"
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 >
                   {bullets.slice(0, 4).map((b) => (
@@ -199,7 +199,7 @@ export const ProductHighlightCard = React.forwardRef<HTMLDivElement, ProductHigh
             style={{ transform: "translateZ(50px)" }}
             whileHover={{ scale: 1.06, y: -6 }}
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            className="pointer-events-none absolute right-3 bottom-3 flex h-24 w-24 items-center justify-center rounded-2xl border border-white/20 bg-white/95 p-2.5 shadow-2xl sm:right-4 sm:bottom-4 sm:h-28 sm:w-28"
+            className="pointer-events-none absolute right-3 bottom-3 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/20 bg-white/95 p-2 shadow-2xl sm:right-4 sm:bottom-4 sm:h-24 sm:w-24"
           >
             <img
               src={imageSrc}
