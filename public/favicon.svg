@@ -4,32 +4,29 @@
       <stop offset="0%" stop-color="#1d352e" />
       <stop offset="100%" stop-color="#12221d" />
     </linearGradient>
-    <linearGradient id="gold" x1="14" y1="50" x2="46" y2="18" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#B89A63" />
-      <stop offset="55%" stop-color="#E8D9B9" />
-      <stop offset="100%" stop-color="#F5F0E6" />
-    </linearGradient>
-    <linearGradient id="spark" x1="36" y1="8" x2="56" y2="28" gradientUnits="userSpaceOnUse">
+    <linearGradient id="gold" x1="12" y1="16" x2="52" y2="48" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#F5F0E6" />
-      <stop offset="100%" stop-color="#E8D9B9" />
+      <stop offset="55%" stop-color="#E8D9B9" />
+      <stop offset="100%" stop-color="#B89A63" />
     </linearGradient>
   </defs>
 
-  <!-- Deep Forest Green badge -->
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="#B89A63" stroke-opacity="0.4" stroke-width="2" />
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="#B89A63" stroke-opacity="0.45" stroke-width="2" />
 
-  <!-- Wand shaft (bold, clean silhouette for 16px-48px legibility) -->
-  <path d="M14.5 49.5L40.5 23.5" stroke="url(#gold)" stroke-width="6.5" stroke-linecap="round" />
-
-  <!-- Ivory wand tip cap -->
-  <path d="M35.5 28.5L40.5 23.5" stroke="#F5F0E6" stroke-width="6.5" stroke-linecap="round" />
-
-  <!-- Signature 4-point magical sparkle at tip -->
+  <!-- Letter D -->
   <path
-    d="M46 9C46.7 15.1 48.9 17.3 55 18C48.9 18.7 46.7 20.9 46 27C45.3 20.9 43.1 18.7 37 18C43.1 17.3 45.3 15.1 46 9Z"
-    fill="url(#spark)"
+    d="M14 20H21.5C27.5 20 31.5 24.4 31.5 32C31.5 39.6 27.5 44 21.5 44H14V20Z"
+    stroke="url(#gold)"
+    stroke-width="4.5"
+    stroke-linejoin="round"
   />
 
-  <!-- Secondary sage-gold accent glint -->
-  <circle cx="29" cy="17" r="2.2" fill="#A7B5A0" />
+  <!-- Letter V -->
+  <path
+    d="M35.5 20L43 44L50.5 20"
+    stroke="url(#gold)"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
 </svg>
